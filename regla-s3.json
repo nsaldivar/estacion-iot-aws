@@ -1,0 +1,14 @@
+{
+  "sql": "SELECT * FROM 'estacion-iot-wsl/telemetry'",
+  "awsIotSqlVersion": "2016-03-23",
+  "ruleDisabled": false,
+  "actions": [
+    {
+      "s3": {
+        "roleArn": "arn:aws:iam::211125679178:role/LabRole",
+        "bucketName": "estacion-iot-telemetria-211125679178",
+        "key": "telemetria/fecha=${parse_time('yyyy-MM-dd', timestamp())}/${topic(1)}-${timestamp()}.json"
+      }
+    }
+  ]
+}

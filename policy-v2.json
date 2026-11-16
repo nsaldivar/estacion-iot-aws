@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "iot:Connect",
+      "Resource": "arn:aws:iot:us-east-1:211125679178:client/estacion-iot-wsl"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Publish",
+      "Resource": [
+        "arn:aws:iot:us-east-1:211125679178:topic/estacion-iot-wsl/telemetry",
+        "arn:aws:iot:us-east-1:211125679178:topic/estacion-iot-wsl/responses"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Subscribe",
+      "Resource": "arn:aws:iot:us-east-1:211125679178:topicfilter/estacion-iot-wsl/commands"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Receive",
+      "Resource": "arn:aws:iot:us-east-1:211125679178:topic/estacion-iot-wsl/commands"
+    }
+  ]
+}
